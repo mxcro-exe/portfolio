@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { CyberBackground3D } from './components/CyberBackground3D';
 import { Navbar } from './components/Navbar';
+import { ScrollReveal } from './components/ScrollReveal';
 import { Hero } from './components/Hero';
 import { About } from './components/About';
 import { Skills } from './components/Skills';
@@ -18,6 +19,9 @@ export const App: React.FC = () => {
     <div className="portfolio-app-root">
       {/* 3D Holographic Wireframe Icosahedron & Plexus Background */}
       <CyberBackground3D />
+
+      {/* Scroll Reveal Watcher */}
+      <ScrollReveal />
 
       {/* Top Navbar */}
       <Navbar />

@@ -11,7 +11,7 @@ export const Experience: React.FC<ExperienceProps> = ({ onViewCertificate }) => 
     <section className="experience-clean-section" id="experience">
       <div className="container">
         {/* Section Header */}
-        <div className="section-head-clean">
+        <div className="section-head-clean reveal">
           <span className="section-eyebrow">CAREER MILESTONES</span>
           <h2 className="section-title-clean">
             Internships &amp; <span className="text-gradient">Industry Experience</span>
@@ -24,8 +24,8 @@ export const Experience: React.FC<ExperienceProps> = ({ onViewCertificate }) => 
 
         {/* Experience Cards */}
         <div className="exp-cards-container">
-          {experience.map((item) => (
-            <div key={item.id} className="exp-card-clean">
+          {experience.map((item, idx) => (
+            <div key={item.id} className={`exp-card-clean reveal reveal-delay-${(idx % 4) + 1}`}>
               <div className="exp-card-head">
                 <div className="exp-role-title-wrap">
                   <span className="exp-type-badge">{item.type}</span>

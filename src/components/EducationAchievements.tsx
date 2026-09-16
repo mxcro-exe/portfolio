@@ -7,7 +7,7 @@ export const EducationAchievements: React.FC = () => {
     <section className="education-clean-section" id="education">
       <div className="container">
         {/* Section Header */}
-        <div className="section-head-clean">
+        <div className="section-head-clean reveal">
           <span className="section-eyebrow">ACADEMICS &amp; HONORS</span>
           <h2 className="section-title-clean">
             Education &amp; <span className="text-gradient">Achievements</span>
@@ -17,7 +17,7 @@ export const EducationAchievements: React.FC = () => {
 
         <div className="edu-achieve-grid">
           {/* Education Card */}
-          <div className="clean-feature-card">
+          <div className="clean-feature-card reveal reveal-delay-1">
             <div className="card-top-icon-row">
               <div className="feature-icon-box">
                 <GraduationCap size={24} className="text-accent" />
@@ -56,7 +56,7 @@ export const EducationAchievements: React.FC = () => {
           </div>
 
           {/* Achievement Card */}
-          <div className="clean-feature-card">
+          <div className="clean-feature-card reveal reveal-delay-2">
             <div className="card-top-icon-row">
               <div className="feature-icon-box icon-box-warning">
                 <Trophy size={24} className="text-warning" />

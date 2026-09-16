@@ -11,7 +11,7 @@ export const Certifications: React.FC<CertificationsProps> = ({ onViewCertificat
     <section className="certifications-clean-section" id="certifications">
       <div className="container">
         {/* Section Header */}
-        <div className="section-head-clean">
+        <div className="section-head-clean reveal">
           <span className="section-eyebrow">VERIFIED CREDENTIALS</span>
           <h2 className="section-title-clean">
             Certifications &amp; <span className="text-gradient">Accreditations</span>
@@ -24,10 +24,10 @@ export const Certifications: React.FC<CertificationsProps> = ({ onViewCertificat
 
         {/* Certifications Grid */}
         <div className="certs-clean-grid">
-          {certifications.map((cert) => (
+          {certifications.map((cert, idx) => (
             <div
               key={cert.id}
-              className="cert-minimal-card"
+              className={`cert-minimal-card reveal reveal-delay-${(idx % 4) + 1}`}
               onClick={() => onViewCertificate(cert.id)}
               role="button"
               tabIndex={0}

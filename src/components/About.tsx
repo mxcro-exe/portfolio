@@ -7,7 +7,7 @@ export const About: React.FC = () => {
     <section className="about-section" id="about">
       <div className="container">
         {/* Section Title */}
-        <div className="section-head-clean">
+        <div className="section-head-clean reveal">
           <span className="section-eyebrow">ABOUT ME</span>
           <h2 className="section-title-clean">
             Passionate About <span className="text-gradient">Securing the Digital Frontier</span>
@@ -17,7 +17,7 @@ export const About: React.FC = () => {
 
         <div className="about-grid">
           {/* Left Text Card */}
-          <div className="about-text-card">
+          <div className="about-text-card reveal reveal-delay-1">
             <h3 className="about-heading">
               B.E. Cybersecurity Student &amp; Security Practitioner
             </h3>
@@ -50,7 +50,7 @@ export const About: React.FC = () => {
           </div>
 
           {/* Right Stats & Quick Facts Card */}
-          <div className="about-stats-column">
+          <div className="about-stats-column reveal reveal-delay-2">
             <div className="stats-cards-grid">
               {aboutMe.stats.map((stat, idx) => (
                 <div key={idx} className="stat-box">

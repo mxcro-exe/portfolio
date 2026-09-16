@@ -14,7 +14,7 @@ export const Projects: React.FC = () => {
     <section className="projects-clean-section" id="projects">
       <div className="container">
         {/* Section Header */}
-        <div className="section-head-clean">
+        <div className="section-head-clean reveal">
           <span className="section-eyebrow">PORTFOLIO WORK</span>
           <h2 className="section-title-clean">
             Featured <span className="text-gradient">Projects &amp; Systems</span>
@@ -26,7 +26,7 @@ export const Projects: React.FC = () => {
         </div>
 
         {/* Filter */}
-        <div className="projects-filter-nav">
+        <div className="projects-filter-nav reveal reveal-delay-1">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -40,8 +40,8 @@ export const Projects: React.FC = () => {
 
         {/* Projects Grid */}
         <div className="projects-clean-grid">
-          {filteredProjects.map((project) => (
-            <div key={project.id} className="project-clean-card">
+          {filteredProjects.map((project, idx) => (
+            <div key={project.id} className={`project-clean-card reveal reveal-delay-${(idx % 4) + 1}`}>
               {/* Card Header */}
               <div className="project-card-top">
                 <span className="project-cat-tag">{project.category}</span>

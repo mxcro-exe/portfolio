@@ -388,10 +388,10 @@ section {
 .code-block .cmt { color: var(--text-muted); }
 
 /* ── Scroll reveal ──────────────────────────────────────── */
-.reveal {
+.reveal:not(.visible) {
   opacity: 0;
   transform: translateY(24px);
-  transition: opacity 0.6s ease, transform 0.6s ease;
+  transition: opacity 0.65s cubic-bezier(0.16, 1, 0.3, 1), transform 0.65s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .reveal.visible {
@@ -399,10 +399,17 @@ section {
   transform: translateY(0);
 }
 
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+.reveal:not(.visible).reveal-delay-1 { transition-delay: 0.1s; }
+.reveal:not(.visible).reveal-delay-2 { transition-delay: 0.2s; }
+.reveal:not(.visible).reveal-delay-3 { transition-delay: 0.3s; }
+.reveal:not(.visible).reveal-delay-4 { transition-delay: 0.4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal:not(.visible) {
+    opacity: 1;
+    transform: none;
+  }
+}
 
 /* ── Status dot ─────────────────────────────────────────── */
 .status-dot {

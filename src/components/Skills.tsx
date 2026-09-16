@@ -36,7 +36,7 @@ export const Skills: React.FC = () => {
     <section className="skills-clean-section" id="skills">
       <div className="container">
         {/* Section Header */}
-        <div className="section-head-clean">
+        <div className="section-head-clean reveal">
           <span className="section-eyebrow">TECHNICAL CAPABILITIES</span>
           <h2 className="section-title-clean">
             Skills &amp; <span className="text-gradient">Security Toolchain</span>
@@ -48,7 +48,7 @@ export const Skills: React.FC = () => {
         </div>
 
         {/* Filter Navigation */}
-        <div className="skills-tab-nav">
+        <div className="skills-tab-nav reveal reveal-delay-1">
           {categories.map((cat) => (
             <button
               key={cat}
@@ -62,8 +62,8 @@ export const Skills: React.FC = () => {
 
         {/* Skills Cards Grid */}
         <div className="skills-card-grid">
-          {filteredClusters.map((cluster) => (
-            <div key={cluster.category} className="skill-clean-card">
+          {filteredClusters.map((cluster, idx) => (
+            <div key={cluster.category} className={`skill-clean-card reveal reveal-delay-${(idx % 4) + 1}`}>
               <div className="skill-card-head">
                 <div className="skill-card-icon-box">{getCategoryIcon(cluster.category)}</div>
                 <h3 className="skill-card-category-title">{cluster.category}</h3>
@@ -85,7 +85,7 @@ export const Skills: React.FC = () => {
         </div>
 
         {/* Tools Badges Cloud */}
-        <div className="tools-cloud-card">
+        <div className="tools-cloud-card reveal reveal-delay-2">
           <div className="tools-cloud-header">
             <Wrench size={18} className="text-accent" />
             <span>PRIMARY SECURITY &amp; DEVELOPMENT TOOLS</span>
