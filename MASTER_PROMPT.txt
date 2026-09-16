@@ -1,0 +1,485 @@
+====================================================================
+  MASTER PROMPT v2.0 — PIXEL-FAITHFUL CLONE SPEC
+  Cybersecurity / Tech Portfolio — React + TypeScript + Vite
+  (Replace every [BRACKETED] value with your own details)
+====================================================================
+
+Build a complete single-page personal portfolio website that is a pixel-faithful clone of a modern "cyber/tech" portfolio. React 18 + TypeScript + Vite. NO Tailwind. NO CSS framework. NO router. ALL styling is hand-written CSS with CSS custom properties. ALL personal data lives in one file: src/data/portfolioData.ts — components must never hardcode personal info except the logo monogram and section titles.
+
+Follow EVERY exact value below. This spec was reverse-engineered from a working production portfolio — fidelity matters more than creativity. Deviate only where a [BRACKETED] value changes.
+
+====================================================================
+1. TECH STACK & CONFIG
+====================================================================
+- react ^18.2.0, react-dom ^18.2.0, lucide-react ^0.344.0, three ^0.162.0
+- devDependencies: vite ^5.1.6, @vitejs/plugin-react ^4.2.1, typescript ^5.2.2, @types/react, @types/react-dom, @types/three
+- Scripts: "dev": "vite", "build": "tsc && vite build", "preview": "vite preview"
+- vite.config.ts: plugins [react()], server { port: 6006, host: true }
+- main.tsx: ReactDOM.createRoot on #root, wrapped in <React.StrictMode>, imports ONLY './styles/global.css'
+- global.css imports components.css via @import './components.css' as its FIRST line inside the file
+- Fonts loaded in index.html: Inter(300-700), JetBrains Mono(400-700), Outfit(500-900), Space Grotesk(500-700), Syne(700-800)
+- grid: single-column stacked sections, smooth anchor scrolling
+
+====================================================================
+2. INDEX.HTML
+====================================================================
+- lang="en"
+- Favicon: inline data-URI SVG shield, stroke #00d4ff, path: M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z
+- <title>[YOUR NAME] | [YOUR TITLE]</title>
+- Meta description, meta keywords, OG title, OG description, OG type website
+- Google Fonts preconnect ×2 + stylesheet link
+- body: single div#root + <script type="module" src="/src/main.tsx">
+
+====================================================================
+3. DESIGN TOKENS (global.css :root) — USE THESE EXACT VALUES
+====================================================================
+--bg-base: #05060d;     --bg-surface: #090b14;   --bg-elevated: #111827;
+--bg-card: #0f1624;     --bg-card-hover: #141d2e;
+--border-subtle: rgba(30,45,70,0.6);  --border-default: rgba(40,60,95,0.8);
+--border-accent: rgba(0,212,255,0.25);
+--accent: #00d4ff;      --accent-dim: rgba(0,212,255,0.08);
+--accent-glow: rgba(0,212,255,0.15);  --accent-strong: rgba(0,212,255,0.3);
+--accent-2: #6366f1;    --accent-2-dim: rgba(99,102,241,0.1);
+--text-primary: #e2e8f0;  --text-secondary: #94a3b8;  --text-muted: #475569;
+--text-accent: #00d4ff;
+--success: #10b981;  --warning: #f59e0b;  --error: #ef4444;  --info: #3b82f6;
+--font-brand: 'Outfit','Syne',sans-serif;
+--font-display: 'Outfit','Space Grotesk',system-ui,sans-serif;
+--font-body: 'Inter',system-ui,sans-serif;
+--font-mono: 'JetBrains Mono','Fira Code',monospace;
+--radius-sm:4px; --radius-md:8px; --radius-lg:12px; --radius-xl:16px; --radius-pill:999px;
+--transition-fast:150ms cubic-bezier(0.4,0,0.2,1);
+--transition-base:250ms cubic-bezier(0.4,0,0.2,1);
+--transition-slow:400ms cubic-bezier(0.4,0,0.2,1);
+
+Base styles: border-box reset on *::before/::after; html scroll-behavior smooth,
+6px webkit scrollbar with --border-default thumb; body font --font-body,
+bg #05060d, text #e2e8f0. ::selection highlight cyan. :focus-visible = 2px cyan outline.
+
+UTILITY CLASSES (exact):
+.text-gradient {
+  background: linear-gradient(135deg,#00d4ff 0%,#38bdf8 25%,#a78bfa 60%,#c084fc 80%,#e879f9 100%);
+  -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  filter: drop-shadow(0 0 8px rgba(192,132,252,0.7));
+}
+.text-accent{color:#00d4ff} .text-violet{color:#c084fc} .text-danger{color:#ef4444}
+.text-warning{color:#f59e0b} .text-success{color:#10b981}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+.text-sm {font-size:0.875rem} .font-mono {font-family:var(--font-mono)}
+.flex-shrink-0 {flex-shrink:0}
+
+====================================================================
+4. SIGNATURE CARD RECIPE — REPEAT FOR EVERY CARD
+====================================================================
+This is the single most important visual pattern. Every card (skill card, project card, cert card, experience card, education card, contact card) uses a variation of:
+- background: rgba(255,255,255,0.026)
+- backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter same
+- border-radius: 18px
+- border-left: thick cyan bar (2px rgba(0,212,255,0.55) for inner cards, 5px solid #00d4ff for hero cards like project/cert)
+- border-top/right: violet tint 1-1.5px solid rgba(192,132,252,0.22 to 0.78)
+- border-bottom: cyan tint rgba(0,212,255,0.22-0.25)
+- Layered glow box-shadow: 0 12px 35px rgba(0,0,0,0.45), -4px 0 18px rgba(0,212,255,0.18), 4px 0 18px rgba(192,132,252,0.42), inset 0 1px 0 rgba(255,255,255,0.08)
+- hover: background brightens to rgba(255,255,255,0.048) and translateY(-5px) with elevated glow
+- transition: transform 0.45s cubic-bezier(0.16,1,0.3,1), box-shadow 0.45s, background 0.35s ease
+
+The about-text-card additionally uses: border-image: linear-gradient(135deg,#c084fc 0%,#7c3aed 25%,#00d4ff 50%,#00d4ff 75%,#c084fc 100%) 1
+
+====================================================================
+5. SECTION HEADER RECIPE — REPEAT FOR EVERY SECTION
+====================================================================
+<div class="section-head-clean">
+  <span class="section-eyebrow">[EYEBROW TEXT]</span>
+  <h2 class="section-title-clean">[Title] <span class="text-gradient">[Gradient Emphasis]</span></h2>
+  <div class="section-title-bar"></div>
+  <p class="section-desc-clean">[Description]</p>   <!-- optional -->
+</div>
+
+exact CSS:
+.section-head-clean {text-align:center; margin-bottom:36px}
+.section-eyebrow {display:inline-block; font-family:var(--font-mono); font-size:0.78rem;
+  letter-spacing:0.22em; text-transform:uppercase; margin-bottom:10px;
+  background:linear-gradient(90deg,#00d4ff,#c084fc); -webkit-background-clip:text;
+  background-clip:text; -webkit-text-fill-color:transparent; font-weight:500}
+.section-title-clean {font-family:var(--font-brand); font-weight:800; font-size:clamp(1.6rem,3.2vw,2.75rem);
+  text-transform:uppercase; letter-spacing:0.03em; margin-bottom:12px; color:var(--text-primary)}
+.section-title-bar {width:80px; height:3px; border-radius:999px;
+  background:linear-gradient(90deg,#00d4ff 0%,#7c3aed 50%,#c084fc 100%);
+  margin:0 auto 16px; box-shadow:0 0 12px rgba(192,132,252,0.55)}
+.section-desc-clean {color:var(--text-secondary); max-width:650px; margin:0 auto; line-height:1.7; font-size:0.95rem}
+
+====================================================================
+6. APP COMPOSITION (App.tsx)
+====================================================================
+State: const [activeCertificate, setActiveCertificate] = useState<string|null>(null)
+
+ORDER (exact):
+<div class="portfolio-app-root" (min-height:100vh,bg #05060d,color #e2e8f0,overflow-x:hidden,position:relative,font --font-body)>
+  <CyberBackground3D />                      (fixed z-1, 3D canvas)
+  <Navbar />                                 (fixed, z-1000)
+  <main id="main-content" class="main-content-flow" (position:relative, z-index:10)>
+    <Hero />
+    <About />
+    <Skills />
+    <Projects />
+    <Certifications onViewCertificate={setActiveCertificate} />
+    <Experience onViewCertificate={setActiveCertificate} />
+    <EducationAchievements />
+    <Contact />
+  </main>
+  <CertificateModal certId={activeCertificate} onClose={null handler} />
+  <ClickEffect />                            (fixed z-99999)
+</div>
+
+====================================================================
+7. DATA FILE (src/data/portfolioData.ts) — FULL STRUCTURE
+====================================================================
+Replace all [BRACKETED] values. Keep this exact shape.
+
+export const personal = {
+  name: "[FULL NAME]",                    // e.g. "Aravind K"
+  title: "[YOUR TITLE]",
+  roles: ["[Role 1]","[Role 2]","[Role 3]","[Role 4]"],   // 4 roles, realistic, field-specific
+  bio: "[2-3 sentence bio: education + focus areas + years]",
+  email: "your@email.com",
+  phone: "+XX XXXXX XXXXX",
+  whatsapp: "https://wa.me/[digits only]",
+  discord: "[username]",
+  discordUrl: "https://discord.com",
+  instagram: "https://www.instagram.com/[user]",
+  github: "https://github.com/[user]",
+  linkedin: "https://www.linkedin.com/in/[handle]",
+  location: "[City / State, Country]",
+  avatar: "/images/[photo].jpg",
+  resume: "/resume.pdf",
+  languages: ["Lang1","Lang2"],
+  yearsExperience: "[X+ Yrs]",
+  availability: "[e.g. Available for internships & full-time roles]",
+};
+
+export const aboutMe = {
+  paragraph1: "[2-sentence first paragraph about your academic focus and mindset]",
+  paragraph2: "[2-sentence second paragraph about specific hands-on work: tools, platforms, methodologies]",
+  stats: [
+    { label: "[Label 1 e.g. Academic CGPA]", value: "[Value]", sub: "[Subtitle]" },
+    { label: "[Certifications]", value: "[N Verified]", sub: "[Subtitle]" },
+    { label: "[Systems/Projects]", value: "[N+ Built]", sub: "[Subtitle]" },
+    { label: "[Recognition]", value: "[Award]", sub: "[Subtitle]" },
+  ],
+};
+
+export const education = {
+  degree: "[Your Degree]",
+  institution: "[Your College]",
+  location: "[City, State]",
+  duration: "[Start – End]",
+  cgpa: "[CGPA]",
+  status: "Undergraduate Scholar",
+  coreSubjects: ["[Subject 1]","[Subject 2]","[Subject 3]","[Subject 4]","[Subject 5]","[Subject 6]"],
+};
+
+export const experience = [ /* each: */
+  {
+    id: "[company-slug]",
+    company: "[Company]",
+    role: "[Role]",
+    type: "Internship",
+    duration: "[Start – End]",
+    location: "[Remote/City]",
+    description: "[2-3 sentences]",
+    highlights: ["[4 checklist items]"],
+    tools: ["[Tool 1]","[Tool 2]","[Tool 3]","[Tool 4]"],
+    certificateImage: "/certificates/[file].jpg",
+    verified: true,
+  }, /* 2 entries minimum */
+];
+
+export const certifications = [ /* each: */
+  {
+    id: "[cert-slug]",
+    name: "[Full Certificate Name]",
+    issuer: "[Issuing Org]",
+    date: "[Month DD, YYYY]",
+    credentialId: "[ID]",
+    image: "/certificates/[file].jpg",
+    verifyUrl: "https://[verification link]",   // optional, can omit
+    summary: "[1-2 sentence summary]",
+    skills: ["[Skill 1]","[Skill 2]","[Skill 3]","[Skill 4]","[Skill 5]"],
+  },
+  /* as many as you have; the grid scrolls naturally */
+];
+
+export const projects = [ /* each: */
+  {
+    id: "[slug]",
+    title: "[Project Title]",
+    subtitle: "[Short Subtitle]",
+    category: "[Category]",
+    featured: true,
+    github: "https://github.com/[user]/[repo]",
+    description: "[2-3 sentences]",
+    highlights: ["[3-4 checklist items]"],
+    tech: ["[Tech 1]","[Tech 2]","[Tech 3]","[Tech 4]"],
+  },
+  /* 3-4 projects minimum */
+];
+
+export const skillsData = [ /* 4 categories × ~4 skills each: */
+  {
+    category: "[Category 1]",
+    skills: [
+      { name: "[Skill]",  level: "Expert",      desc: "[One-line desc]" },
+      { name: "[Skill]",  level: "Advanced",    desc: "[One-line desc]" },
+      { name: "[Skill]",  level: "Intermediate",desc: "[One-line desc]" },
+      { name: "[Skill]",  level: "Expert",      desc: "[One-line desc]" },
+    ],
+  }, /* × 4 categories total. Levels allowed: Expert / Advanced / Intermediate / Learning */
+];
+
+export const toolsList = ["[Tool 1]","[Tool 2]","[Tool 3]","[Tool 4]","[Tool 5]","[Tool 6]","[Tool 7]","[Tool 8]"];
+
+export const achievements = [ /* each: */
+  {
+    title: "[Achievement Title]",
+    event: "[Event Name]",
+    organization: "[Org / College]",
+    award: "[Award / Rank]",
+    description: "[2-3 sentences]",
+  },
+];
+
+====================================================================
+8. COMPONENTS — EXACT BEHAVIOR
+====================================================================
+
+--- 8.1 CyberBackground3D.tsx ---
+Mount div with inline style: position fixed, top 0, left 0, width 100vw, height 100vh, pointerEvents none, zIndex 1; className "cyber-clean-bg-canvas". ARIA-hidden. CSS opacity 0.85.
+
+Three.js scene (useEffect, empty dep array, full cleanup on unmount — dispose every geometry/material/renderer, remove all listeners, removeChild canvas):
+- PerspectiveCamera fov 55, aspect from window, near 0.1 far 1000, z = 6.2
+- WebGLRenderer { alpha:true, antialias:true, powerPreference:'high-performance' }; setPixelRatio min(devicePixelRatio,2); setClearColor(0x000000,0)
+- LAYER 1: IcosahedronGeometry(2.4, 1) wireframe MeshBasicMaterial color 0x64f5ff, transparent, opacity 0.16
+- LAYER 2: same geometry as PointsMaterial color 0x00d4ff, size 0.07, opacity 0.75 (vertex dots)
+- LAYER 3: IcosahedronGeometry(1.5, 0) wireframe color 0xa855f7, opacity 0.18  → COUNTER-ROTATES
+- LAYER 4: particle plexus — count = min(floor(w*h/7000), 180); random positions spread x/y ±9, z ±5; vertex colors cyan #00d4ff (60%) / violet #a855f7 (40%); PointsMaterial vertexColors true, size 0.048, opacity 0.55
+- Mouse parallax: on mousemove store targetMouseX/Y = (clientX/w - 0.5)*0.8; lerp current += (target-current)*0.035
+- Scroll tracking: targetScrollY = scrollY / (scrollHeight - innerHeight); lerp factor 0.04
+- Animation loop: hologramGroup.position.y = -currentScrollY*3.8 + 0.2; x = sin(currentScrollY*PI)*0.6
+- wireMesh rotation: +=0.00045 x, +=0.00065 y per frame; + currentScrollY*0.002 y; + currentMouseY*0.015 x; + currentMouseX*0.015 y
+- innerMesh counter-rotates -=0.00055 x, -=0.00085 y
+- particles.rotation.y +=0.0002, x +=0.0001; particles.position.y = -currentScrollY*1.5
+- Resize listener updates camera aspect + renderer size
+- Render loop via requestAnimationFrame
+
+--- 8.2 Navbar.tsx ---
+- useState scrolled (window.scrollY>20), mobileMenuOpen
+- Nav links (7): About #about, Skills #skills, Projects #projects, Certifications #certifications, Experience #experience, Education #education, Contact #contact
+- .navbar-root: position FIXED, top 14px, left 50%, transform translateX(-50%), width calc(100% - 56px), max-width 1180px, z-index 1000, border-radius 18px, background rgba(8,10,20,0.48), backdrop-filter blur(28px) saturate(180%), border 1px rgba(255,255,255,0.09), border-top 1px rgba(255,255,255,0.13), box-shadow 0 4px 32px rgba(0,0,0,0.4) inset 0 1px 0 rgba(255,255,255,0.05); transition all 0.4s cubic-bezier(0.16,1,0.3,1)
+- .navbar-scrolled: bg rgba(6,8,18,0.68), blur(32px) saturate(200%), border-color white 0.11, box-shadow 0 8px 40px rgba(0,0,0,0.5) + 0 0 0 0.5px rgba(0,212,255,0.1)
+- Brand (left): 42px rounded-12 logo tile bg rgba(8,12,24,0.72) blur(16px) border 1px rgba(0,212,255,0.3) containing the SVG crest:
+  - viewBox 0 0 36 36; defs two linearGradients (#00d4ff→#818cf8→#c084fc, and filled #00d4ff 0.2→#a855f7 0.1); feGaussianBlur filter "cyberGlow"
+  - OUTER HEXAGON polygon points "18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5", fill url(#cyberFill), stroke url(#cyberGrad), strokeWidth 1.8
+  - "N" MONOGRAM path "M12 24 V12 L24 24 V12", stroke url(#cyberGrad), strokeWidth 2.4, round caps
+  - Node dots: circle (12,12) r1.6 #00d4ff, circle (24,24) r1.6 #c084fc, circle (18,18) r1.2 #fff with cyberGlow filter
+- Brand text: "NAME<span class='text-accent'>.INITIAL</span>" in bold white/cyan gradient + tag line under it in mono font ALL-CAPS (e.g. "CYBERSECURITY", 0.6rem, letter-spacing 0.18em)
+- Desktop links: each .nav-item-link gets a ::after shine sweep (gradient bar moving left→right) via @keyframes navItemShine {0% left:-130% opacity 0; 4% opacity 1; 26% left:150% opacity 1; 30% opacity 0}; animation-fill-mode both; stagger delays 0.2s → 4.4s across 7 links; hover = cyan color + glow text-shadow
+- Right: "Get in Touch" pill button (outline cyan, fills cyan on hover, text turns dark) + hamburger button (Menu/X lucide icons, size 22) shown below 900px
+- Mobile drawer: absolute full-width panel bg #0d121e, backdrop blur, lists all links stacked vertically + solid "Get in Touch" button; clicking a link closes it
+
+--- 8.3 Hero.tsx ---
+Rotating role: setInterval 2800ms cycling personal.roles; each swap animates .role-animated-text with fadeIn keyframe (from opacity 0 translateY(4px) → opacity 1) + cyan text-shadow glow.
+
+Layout: two columns grid 1.15fr/0.85fr, min-height 100vh (accounting for navbar), align center, gap ~48px.
+
+LEFT COLUMN:
+- Availability pill: glass pill, green dot (12px, animated pulse via pulse-dot keyframes opacity 1→0.3→1 scale), text personal.availability
+- .hero-greeting: "Hi there, I'm" — small, secondary color
+- .hero-name-clean: [NAME] + <span class="hero-accent-dot">.</span>
+  - Name uses gradient background (white→cyan→violet, background-size 260%) with animation heroNameShine 8s ease-in-out infinite alternate (background-position 0% 50% → 100% 50%)
+  - The dot: cyan→violet gradient text, animation dotGlowShift 8s alternate — drop-shadow cyan rgba(0,212,255,0.85) → violet rgba(168,85,247,0.85)
+- .hero-role-rotator: "I am a " prefix + .role-animated-text (accent cyan, brand font, semibold)
+- Bio paragraph: secondary text, max-width ~520px, line-height 1.7
+- Location row: MapPin 16px accent + location text
+- SOCIALS ROW (7 circular icon buttons, 44px, border-radius 50%, bg rgba(255,255,255,0.04), border 1px rgba(255,255,255,0.1), backdrop blur(12px), color #cbd5e1; hover accent cyan + glow):
+  GitHub, LinkedIn, Instagram (lucide) | Discord + WhatsApp (inline SVG paths — use the standard brand paths) | Mail (mailto:) | Phone (tel: with spaces stripped)
+  Every anchor: target _blank, rel noreferrer, aria-label, title
+- CTA ROW (3 buttons):
+  - PRIMARY "View Projects" → #projects: solid cyan bg, white/dark text, ArrowRight icon, border-radius 8px, padding 12px 22px, font-weight 600, hover bg #38bdf8, glow shadow, translateY(-2px)
+  - SECONDARY "Contact Me" → #contact: dark bg rgba(16,22,38,0.65), border 1px cyan 0.35, border-left 3px solid cyan
+  - OUTLINE "Resume": glass, FileText 16px icon, download attribute linking personal.resume
+
+RIGHT COLUMN (photo, ~320×380px):
+- .photo-card-wrapper: position relative; --mouse-x/--mouse-y CSS custom props updated in onMouseMove (percentage of cursor within card) and reset to 50% onMouseLeave
+- .photo-glow-bg: ambient blurred cyan/violet gradient layer
+- .photo-cursor-glow: radial-gradient(circle 140px at var(--mouse-x) var(--mouse-y), rgba(0,212,255,0.65), rgba(168,85,247,0.45) 45%, transparent 70%), filter blur(16px), inset -12px, pointer-events none
+- .photo-frame: rounded card holding <img class="profile-photo-img"> (aspect fill, object-fit cover); two corner accents: .photo-corner-accent-tl (top-left, cyan) and .photo-corner-accent-br (bottom-right, violet) — L-shaped 2px borders, 18px
+- Hover: card lifts translateY(-4px), image scales 1.04, glow brightens
+- FLOATING BADGES (absolute, half-overlapping the frame edges):
+  .photo-float-badge — glass pill blur(18px), bg rgba(8,12,24,0.62), border 1px rgba(0,212,255,0.28), border-left 2.5px solid #00d4ff, rounded 10px
+  LEFT badge: Shield icon + badge-title "[Your Field]" + badge-sub "[Your College (years)]"
+  RIGHT badge: Sparkles icon + badge-title "[Your CGPA or score]" + badge-sub "[one achievement]"
+
+--- 8.4 About.tsx ---
+Grid 1.15fr/0.85fr.
+LEFT .about-text-card (uses the border-image recipe from section 4):
+- h3.about-heading "[Your rollup heading]"
+- 2 paragraphs from aboutMe.paragraph1/2
+- 3 key points, each: CheckCircle2 18px accent + <strong>Bold label:</strong> description
+RIGHT .about-stats-column:
+- .stats-cards-grid (2×2): each .stat-box (recipe section 4 but border-left 4px solid #00d4ff) with .stat-number (large, brand font, cyan) + .stat-label (small caps) + .stat-sub (muted tiny)
+- .about-edu-snapshot (blur card, cyan left bar): header GraduationCap + h4 institution + span "degree • duration"; footer two pills: .cgpa-pill (green border, "CGPA: X.X / 10.0") and .lang-pill (cyan border, "Languages: X, Y")
+
+--- 8.5 Skills.tsx ---
+- Tabs: categories array = ["All", ...derived from skillsData categories]. Buttons .skills-tab-btn; active = .skills-tab-active (solid cyan pill, dark text). useState('All') filter.
+- Cards grid 2 columns: each .skill-clean-card → header row (icon box 44px rounded with per-category icon + category title) then .skills-items-container rows: name + level chip (mono, cyan accents) + description
+- Category icon mapping via switch:
+  Offensive → ShieldAlert (text-danger #ef4444)
+  Defense/SOC → ShieldCheck (text-accent)
+  Cryptography → Lock (text-warning)
+  Everything else → Code (text-success)
+  (Adjust icon names to your field but keep the colored-icon pattern)
+- TOOLS CLOUD card: dark card blur(10px), border 1px cyan .25, border-left 4px solid cyan; header Wrench icon + "PRIMARY SECURITY & DEVELOPMENT TOOLS" label; badge pills each "#ToolName" with cyan #.
+
+--- 8.6 Projects.tsx ---
+- Filter nav like Skills (useState 'All'). Categories: "All" + project categories.
+- Card grid 2 columns .project-clean-card (hero-grade card recipe: border-left 5px cyan, violet top/right)
+- Card contents in order: top row (category tag mono small + GitHub icon link top-right) → title (brand font 1.15rem) → subtitle (muted sm) → description (sm, line-height 1.6) → "Key Capabilities:" label → ul checklist (CheckCircle 14 accent + text) → tech chips (.tech-badge-clean: dark pill, 1px cyan .25 border, mono 0.72rem) → footer .btn-project-view (outline cyan w/ ExternalLink arrow, hover fills cyan) linking to github repo
+
+--- 8.7 Certifications.tsx ---
+Props: { onViewCertificate: (certId: string) => void }
+Cards (2-col grid, max-width 1050px) are FULLY CLICKABLE divs: role="button", tabIndex 0, onClick, onKeyDown Enter/Space → onViewCertificate(cert.id)
+Card markup: .cert-card-left-glow (animated vertical gradient bar violet→indigo→cyan on the left edge) + content: top badge row (green "VERIFIED CREDENTIAL" pill with ShieldCheck 14 success + mono "ID: xxx" tag) → .cert-display-name (title that turns cyan on hover) → issuer row (Building2 accent + issuer; Calendar accent + date) → .cert-click-prompt (Eye icon + "Click to view official certificate & details" — cyan, inverts to solid cyan bg on hover)
+
+--- 8.8 CertificateModal.tsx (shared lightbox) ---
+Props { certId: string|null, onClose }. Returns null when no id.
+LOOKUP LOGIC (exact): certifications.find(c => c.id === certId) || certifications.find(c => c.id.startsWith(certId)) || certifications[0]
+(This enables the Experience section to pass short ids like "eduphoenix" while Certification cards pass full ids.)
+- .modal-overlay: position fixed inset 0, bg rgba(0,0,0,0.88), backdrop blur(12px), z-2000, flex center; click → onClose
+- .cert-modal-container: max-width 680px, max-height 90vh, overflow-y auto, card recipe (border-left 6px cyan), stopPropagation
+- HEADER: green "OFFICIALLY VERIFIED" pill + mono ID in accent; cert name + issuer; X close button (aria-label)
+- BODY: framed certificate image (max-height 380px, rounded, border-white .1) + .cert-details-card containing:
+  .cert-meta-grid 2-col: labels "RECIPIENT:" (white bold — use [NAME]), "ISSUING ORGANIZATION:", "ISSUE / EVENT DATE:" (accent mono), "CREDENTIAL / CERTIFICATE ID:" (accent mono, only if present)
+  summary paragraph (slate, leading-relaxed)
+  "VERIFIED COMPETENCIES:" ul with CheckCircle2 success 14
+- FOOTER buttons: "Verify Online" (secondary, Award icon — only if verifyUrl), "Open High-Resolution" (primary, ExternalLink → matched.image in new tab), "Close" (ghost)
+
+--- 8.9 Experience.tsx ---
+Props { onViewCertificate: (type) => void }
+Stacked cards max-width 960px. Each card: type badge (mono uppercase pill) + role (brand font 1.2rem) + company name (accent) | right meta pills column: Calendar duration, MapPin location, optional mono "Cert ID: xx". Body: description → .exp-highlights-box ("Key Responsibilities & Learnings:" — dark sub-card, cyan 3px left border, CheckCircle2 16 list) → "Applied Tools:" row of mono badges → footer .btn-exp-cert (Award icon + "View Verified Certificate") calling onViewCertificate(item.id)
+
+--- 8.10 EducationAchievements.tsx ---
+2-col grid .edu-achieve-grid of two .clean-feature-card (inner-grade card recipe).
+- Education card: GraduationCap icon (accent) + tag "UNDERGRADUATE DEGREE" + degree + institution. CGPA BAR (.cgpa-clean-card): left big "CGPA X.X" brand-cyan + "/ 10.0" muted; right green "First Class" badge + "duration • location". Subjects: .subjects-chips-grid 2-col chips each with CheckCircle 14 accent.
+- Achievement card: Trophy icon in warning/amber icon box + tag "[EVENT TYPE]" + title + organization. Award highlight box: amber Award 24 icon + award title + description. Meta rows card: "Event:", "Institution:", "Core Focus:" label/value rows.
+
+--- 8.11 Contact.tsx ---
+Grid 1fr/1.15fr.
+LEFT .contact-info-card ("Direct Reachability" + sub text):
+- Rows for WhatsApp / Discord / Email / Phone / Location. Each row: 44px circular icon tile (backdrop blur) → label (tiny uppercase muted) + value (accent link or mono static) → copy button (Copy/Check 15px icon; navigator.clipboard.writeText + 2s success swap via useState)
+  WhatsApp + Discord use inline SVG brand paths; Email Mail icon mailto:; Phone tel: (spaces stripped); Location MapPin static
+- Availability box: green status dot + "Current Status" + personal.availability
+RIGHT .contact-form-clean-card:
+- Controlled inputs: name, email (required), subject, message (textarea rows 4). Labels small muted. Inputs: bg rgba(10,16,32,0.45), blur(12px), border 1px rgba(0,212,255,0.2), radius 8, padding 12px 16px, color #fff; focus → border #00d4ff + cyan glow shadow. Placeholders reference [your name] naturally.
+- Submit .btn-send-message (block cyan, Send 16 icon):
+  handleSubmit builds subject `[Portfolio Inquiry] ${subject or 'Opportunity for [NAME]'}` and body `From: name (email)\n\nMessage:\nmessage` — both encodeURIComponent — then opens window.location.href = mailto:[email]?subject=&body=; setSent(true) shows green "Email client opened with your pre-filled message!" feedback.
+
+--- 8.12 Footer.tsx ---
+Dark footer bg #050810, cyan top border, z-10.
+Row 1: brand (Shield 20 accent + "NAME.INITIAL" gradient text) + sub "[Title] • [College]". Center: 5 circular social icon buttons (GitHub, Instagram, LinkedIn, Mail, Phone). Right: circular scroll-to-top button (ArrowUp 16, window.scrollTo top smooth).
+Bottom bar: "© {year} [Name]. Built for professional showcase." + "[College] ([years])". Both muted small.
+
+--- 8.13 ClickEffect.tsx ---
+Global click listener. On click at clientX/clientY: push ripple {id: Date.now()+Math.random(), x, y}; keep last 9; remove after 700ms. Skip when target is INPUT or TEXTAREA.
+Layer div .click-effect-container: position fixed, inset 0, pointer-events none, z-index 99999, overflow hidden.
+Ripple span .cyber-click-ripple: absolute, width/height 10px, border-radius 50%, border 2px solid #00d4ff, box-shadow 0 0 18px #00d4ff, 0 0 28px #a855f7, inset 0 0 12px rgba(168,85,247,0.7); transform translate(-50%,-50%); animation cyberRippleExpand 0.65s cubic-bezier(0.1,0.8,0.3,1) forwards.
+@keyframes cyberRippleExpand: 0% {width:8px;height:8px;opacity:1} 100% {width:100px;height:100px;opacity:0}
+
+====================================================================
+9. ACCESSIBILITY (MANDATORY)
+====================================================================
+- Every icon-only link/button: aria-label + title
+- Cert cards keyboard-openable (role button, tabIndex 0)
+- focus-visible → 2px solid #00d4ff outline
+- prefers-reduced-motion: disable decorative animations (hero shine, ripple, rotating roles keep static, shrink 3D rotation rates)
+- Appropriate color contrast: body text #e2e8f0 on #05060d; muted text never below 3.5:1 on card backgrounds
+- Section ids: hero, about, skills, projects, certifications, experience, education, contact — used for both anchor links and single-page nav
+
+====================================================================
+10. RESPONSIVE BREAKPOINTS (exact)
+====================================================================
+- 960px: 2-col grids → 1 col; center text aligning; hero stacks with photo below, max-width 340px photo centered
+- 900px: hamburger menu appears, desktop center links hidden
+- 860px: all content grids (skills, projects, certs, education, contact) collapse to 1fr
+- 600px: container padding 16px; type scales tighten (hero name ~2rem, section titles clamp down); stat grid → 1 col; card padding 20px 16px; navbar top 8px, radius 14px, width calc(100% - 32px)
+- All grids use minmax with auto-fit/auto-fill where sensible: repeat(auto-fit, minmax(280px, 1fr))
+
+====================================================================
+11. POLISH RULES (the "expensive" 30% most AIs skip)
+====================================================================
+1. Every interaction has a hover state: buttons translateY(-2px) + cyan glow; cards translateY(-5px) + brightened glow; icons shift to accent color
+2. All box-shadows are layered (cyan left + violet right/up + depth) — never a single flat shadow
+3. Borders on hero cards are asymmetric: THICK cyan on LEFT, violet tint on TOP/RIGHT, cyan tint BOTTOM
+4. Section eyebrows are gradient-clipped mono text with wide letter-spacing — not plain labels
+5. The 3D background must sit behind EVERYTHING (z-1) and the main flow at z-10 with transparent background so the hologram + plexus drift behind all cards
+6. Navbar is frosted glass (blur) so the 3D background shows through it — do not use an opaque navbar
+7. Cards are translucent (0.026 white alpha + backdrop blur) — do not use solid card backgrounds
+8. No component imports React for icons — use lucide-react consistently (no custom inline SVGs except Discord + WhatsApp brand marks and the navbar crest)
+9. All data-driven lists render from portfolioData arrays with key props — never hardcode a list in JSX
+10. Cert modal lookup must have the 3-step fallback chain (exact → startsWith → first)
+
+====================================================================
+12. ACCEPTANCE CHECKLIST (verify yourself before finishing)
+====================================================================
+[ ] npm run build passes with zero TypeScript errors
+[ ] 3D icosahedron + plexus renders behind all sections and drifts on scroll
+[ ] Mouse over hero photo shows the cursor glow following the cursor
+[ ] Role text rotates every 2.8s with fade animation
+[ ] Navbar gets frosted glass bg after scrolling 20px
+[ ] Mobile <900px shows hamburger + drawer
+[ ] Skills and Projects filters work
+[ ] Clicking a certification card opens the modal; Experience "View Verified Certificate" opens the same modal
+[ ] Modal "Verify Online" / "Open High-Resolution" open in new tab
+[ ] Contact form opens mail client with prefilled subject/body
+[ ] Copy buttons flash a green check for 2s
+[ ] Click ripple appears on mouse clicks (not on inputs)
+[ ] Scroll-to-top button smooth-scrolls
+[ ] All links target _blank rel noreferrer
+[ ] No personal info hardcoded anywhere except the data file, the navbar monogram, and the modal recipient name
+
+====================================================================
+13. FILE STRUCTURE (create exactly this)
+====================================================================
+index.html
+vite.config.ts
+tsconfig.json / tsconfig.node.json
+src/main.tsx
+src/App.tsx
+src/data/portfolioData.ts
+src/components/CyberBackground3D.tsx
+src/components/Navbar.tsx
+src/components/Hero.tsx
+src/components/About.tsx
+src/components/Skills.tsx
+src/components/Projects.tsx
+src/components/Certifications.tsx
+src/components/CertificateModal.tsx
+src/components/Experience.tsx
+src/components/EducationAchievements.tsx
+src/components/Contact.tsx
+src/components/Footer.tsx
+src/components/ClickEffect.tsx
+src/styles/global.css   (tokens, reset, typography, utilities, @import components.css)
+src/styles/components.css (all section + component styles)
+public/images/[photo].jpg
+public/certificates/*.jpg
+public/resume.pdf
+
+====================================================================
+14. FINAL INSTRUCTIONS
+====================================================================
+1. Scaffold a Vite React-TS project (or create the files directly)
+2. Install: react react-dom three lucide-react + @types/three @types/react @types/react-dom typescript @vitejs/plugin-react
+3. Write src/data/portfolioData.ts FIRST with the user's bracket-filled data
+4. Build every component exactly per section 8
+5. Write the CSS per sections 3-5; components.css will be large (~2000+ lines) — that is expected and correct
+6. Run npm run dev to verify on port 6006, then npm run build to confirm zero errors
+7. Walk the acceptance checklist and fix anything failing
