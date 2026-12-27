@@ -1,94 +1,84 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="Naveen R: Cybersecurity Portfolio" width="100%">
+<img src="assets/banner.svg" alt="Naveen R — Cybersecurity Portfolio Banner" width="100%">
 
 <br>
 
-**Modern cybersecurity portfolio of Naveen R — featuring a live Three.js 3D holographic background, interactive research showcase, verified certificate lightbox, and multi-channel contact hub.**
+**Cybersecurity Researcher & Ethical Hacker Portfolio — pairing a live Three.js 3D wireframe icosahedron backdrop with an interactive project dossier, verified credential lightbox, and direct multi-app contact dispatch.**
 
-![React](https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react&logoColor=black)
-![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)
-![Vite](https://img.shields.io/badge/Vite-5.1-646CFF?style=for-the-badge&logo=vite&logoColor=white)
-![Three.js](https://img.shields.io/badge/Three.js-0.162-000000?style=for-the-badge&logo=threedotjs&logoColor=white)
-![Lucide](https://img.shields.io/badge/Lucide_Icons-0.344-F97316?style=for-the-badge)
-![Vercel](https://img.shields.io/badge/Vercel-Auto_Deploy-000000?style=for-the-badge&logo=vercel&logoColor=white)
-
-[**💡 Overview**](#-overview) &nbsp;•&nbsp; [**🧭 Visitor Flow**](#-visitor-flow) &nbsp;•&nbsp; [**✨ Features**](#-features) &nbsp;•&nbsp; [**🛡️ Projects**](#-featured-security-projects) &nbsp;•&nbsp; [**🚀 Quick Start**](#-quick-start) &nbsp;•&nbsp; [**🧩 Architecture**](#-architecture)
+[![React 18](https://img.shields.io/badge/React-18.2-0B132B?style=flat-square&logo=react&logoColor=61DAFB)](package.json)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.2-0B132B?style=flat-square&logo=typescript&logoColor=3178C6)](tsconfig.json)
+[![Three.js](https://img.shields.io/badge/Three.js-0.162_WebGL-0B132B?style=flat-square&logo=threedotjs&logoColor=22D3EE)](src/components/CyberBackground3D.tsx)
+[![Vite 5](https://img.shields.io/badge/Vite-5.1_%28%3A6006%29-0B132B?style=flat-square&logo=vite&logoColor=A78BFA)](vite.config.ts)
+[![Lucide](https://img.shields.io/badge/Lucide_Icons-0.344-0B132B?style=flat-square)](package.json)
 
 </div>
 
 ---
 
-## 💡 Overview
+## Candidate Snapshot (`src/data/portfolioData.ts`)
 
-Built for **Naveen R** — a **B.E. Cybersecurity** scholar at **Paavai Engineering College** (Namakkal, Tamil Nadu, 2023–2027, CGPA `7.83`) focused on ethical hacking, Kali Linux weaponization, Remote Access Tool (RAT) behavioral analysis, and AI-augmented defensive systems.
-
-The site runs on **React 18**, **TypeScript 5.2**, **Vite 5**, and **Three.js 0.162**, pairing a custom WebGL holographic icosahedron & particle plexus backdrop with pure CSS glassmorphism design tokens.
-
-> [!TIP]
-> All portfolio content — personal bio, rotating roles, skills, 4 GitHub security repositories, 9 verified certifications, internships, education, and contact links — is centralized in [`src/data/portfolioData.ts`](src/data/portfolioData.ts) as a single source of truth.
+| Identity | Focus Areas | Academic & Recognition | Contact Channels |
+| --- | --- | --- | --- |
+| **Naveen R** (`mxcro-exe`) | Kali Linux, RAT Payload Analysis, Network Recon | **B.E. Cybersecurity** · Paavai Eng. College (2023–2027) | WhatsApp · Telegram · Discord |
+| Salem, Tamil Nadu (`EN` / `தமிழ்`) | Applied AES-GCM, PBKDF2, PQC, FastAPI & React | **CGPA `7.83`** · Project Expo Runner-Up (2nd Place) | `naveencys@gmail.com` · `resume.pdf` |
 
 ---
 
-## 🧭 Visitor Flow
+## Interactive Experience Architecture
 
 ```mermaid
 flowchart LR
-    A(["🌐 Three.js 3D WebGL"]) --> B(["👤 Hero & About Stats"]) --> C(["🛠️ Filterable Skills & Projects"]) --> D(["🎓 Verified Cert Lightbox"]) --> E(["💬 WhatsApp / Email / Telegram"])
-    classDef blue fill:#2563eb,stroke:#93c5fd,color:#fff
-    classDef violet fill:#7c3aed,stroke:#c4b5fd,color:#fff
-    classDef teal fill:#0f766e,stroke:#5eead4,color:#fff
-    classDef amber fill:#d97706,stroke:#fcd34d,color:#fff
-    class A,B blue
-    class C violet
-    class D teal
-    class E amber
+    WEBGL["WebGL Canvas<br/>CyberBackground3D.tsx"] --> HERO["Hero + Rotating Roles<br/>& ScrollReveal Sections"]
+    HERO --> FILTER["Category Filters<br/>Skills & 4 Security Projects"]
+    FILTER --> LIGHTBOX["Certificate Lightbox<br/>9 Verified Credentials + IDs"]
+    LIGHTBOX --> DISPATCH["Contact Hub<br/>WhatsApp / Email / Telegram"]
+
+    style WEBGL fill:#0b132b,stroke:#22d3ee,color:#e0f2fe
+    style HERO fill:#1e1b4b,stroke:#818cf8,color:#eef2ff
+    style FILTER fill:#0f172a,stroke:#60a5fa,color:#dbeafe
+    style LIGHTBOX fill:#134e4a,stroke:#2dd4bf,color:#ccfbf1
+    style DISPATCH fill:#3b0764,stroke:#c084fc,color:#f3e8ff
 ```
 
 ---
 
-## ✨ Features
+## Featured Security Systems Showcased
 
 <table>
 <tr>
 <td width="50%" valign="top">
 
-#### 🕸️ Live 3D Cyber Background
-`CyberBackground3D.tsx` renders a cyan wireframe icosahedron, counter-rotating neon-violet inner geodesic core, and particle plexus reacting to mouse and scroll.
+### 1. Personal AI Cyber Digital Twin
+- **Stack:** `Python 3.11+` · `FastAPI` · `D3.js` · `ONNX` · `YARA` · `SQLite`
+- Real-time endpoint behavioral twin, process/socket tracking, and MITRE ATT&CK correlation.
+- Repo: [`PERSONAL-AI-CYBER-DIGITAL-TWIN`](https://github.com/mxcro-exe/PERSONAL-AI-CYBER-DIGITAL-TWIN)
 
 </td>
 <td width="50%" valign="top">
 
-#### 🪪 Animated Hero & Cyber Crest
-`Hero.tsx` & `Navbar.tsx` feature rotating security roles, availability status, hexagonal `N` SVG crest, social links (GitHub, LinkedIn, Instagram, Telegram, Discord), and `/resume.pdf`.
-
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-
-#### 🔎 Filterable Skills & Projects
-`Skills.tsx` and `Projects.tsx` provide interactive category filters across Offensive Security, Defensive & SOC, Applied Cryptography, and AI/Engineering toolchains.
-
-</td>
-<td width="50%" valign="top">
-
-#### 📜 Verified Certificate Lightbox
-`Certifications.tsx` & `CertificateModal.tsx` showcase 9 official credentials (GUVI/HCL, SNS `HACKNEXT'25`, Eduphoenix Solutions, NUX Software Solutions) with credential IDs and verify URLs.
+### 2. SecurePass Pro (`password-vault`)
+- **Stack:** `React 18` · `TypeScript` · `FastAPI` · `SQLite` · `Vite`
+- Zero-knowledge client-side `AES-GCM` + `PBKDF2-HMAC-SHA256` cryptographic vault with NIST SP 800-63B checks.
+- Repo: [`password-vault`](https://github.com/mxcro-exe/password-vault)
 
 </td>
 </tr>
 <tr>
 <td width="50%" valign="top">
 
-#### 🏢 Internships & Academic Expo
-`Experience.tsx` & `EducationAchievements.tsx` detail cybersecurity internships (Eduphoenix Solutions & NUX Software Solutions), core subjects, CGPA `7.83`, and Project Expo 2nd Place Runner-Up.
+### 3. SentinelVault (`file-secure-check`)
+- **Stack:** `HTML5` · `JavaScript` · `SHA-256` · `IndexedDB` · `Web Crypto API`
+- Client-side file integrity verifier with SHA-256 checksums, MIME inspection, and dangerous-extension blocking.
+- Repo: [`file-secure-check`](https://github.com/mxcro-exe/file-secure-check)
 
 </td>
 <td width="50%" valign="top">
 
-#### 📲 Multi-Channel Contact Hub
-`Contact.tsx` offers one-click Email/Phone copy pills and an interactive composer that dispatches pre-filled inquiries directly to **WhatsApp**, **Email**, or **Telegram**.
+### 4. Post-Quantum Secure Communication
+- **Stack:** `HTML` · `JavaScript` · `Quantum Cryptography`
+- Research prototype exploring lattice-based post-quantum key encapsulation and forward-secure channels.
+- Repo: [`post-quantum-secure-communication`](https://github.com/mxcro-exe/post-quantum-secure-communication)
 
 </td>
 </tr>
@@ -96,115 +86,51 @@ flowchart LR
 
 ---
 
-## 🛡️ Featured Security Projects
-
-| Project | Category | Core Capabilities | Stack |
-| --- | --- | --- | --- |
-| [**Personal AI Cyber Digital Twin**](https://github.com/mxcro-exe/PERSONAL-AI-CYBER-DIGITAL-TWIN) | Security Intelligence & AI | MITRE ATT&CK alignment, automated FIM Canary ransomware defense, YARA + ONNX phishing detection | Python 3.11+, FastAPI, D3.js, ONNX, YARA, SQLite |
-| [**SecurePass Pro**](https://github.com/mxcro-exe/password-vault) | Security Platform | Client-side zero-knowledge vault using AES-GCM + PBKDF2-HMAC-SHA256 & breach checks | React 18, TypeScript, FastAPI, Python, SQLite, Vite |
-| [**SentinelVault**](https://github.com/mxcro-exe/file-secure-check) | Security Platform | Local-first SHA-256 integrity hashing, MIME validation, extension blocklist & IndexedDB | HTML5, JavaScript, SHA-256, IndexedDB, Web Crypto API |
-| [**Post-Quantum Secure Communication**](https://github.com/mxcro-exe/post-quantum-secure-communication) | Cryptography Research | Quantum-resistant lattice-based encryption modeling & forward-secure handshakes | HTML, JavaScript, Quantum Cryptography |
-
----
-
-## 🚀 Quick Start
-
-### 1️⃣ Install & Run Locally
-
-```bash
-git clone https://github.com/mxcro-exe/portfolio.git
-cd portfolio
-npm install
-npm run dev
-```
-
-The Vite dev server is configured in [`vite.config.ts`](vite.config.ts) with `port: 6006` and `host: true`, serving at `http://localhost:6006`.
-
-### 2️⃣ Build & Preview
-
-```bash
-npm run build     # Type-checks with tsc and outputs production bundle to dist/
-npm run preview   # Serves the production build locally
-```
-
-### 3️⃣ Update Portfolio Content & Deploy
-
-Edit [`src/data/portfolioData.ts`](src/data/portfolioData.ts) to update bio, skills, projects, experience, or contact channels. Add new certificate images under `public/certificates/` and register them in the `certifications` array. Connected to **Vercel** — pushing to `main` triggers automatic deployment.
-
----
-
-## 🧩 Architecture
-
-```mermaid
-flowchart LR
-    ENTRY["⚡ src/main.tsx"] --> APP["🧩 src/App.tsx<br/>Section Orchestrator"]
-    DATA["📦 src/data/portfolioData.ts<br/>Single Source of Truth"] --> APP
-    BG["🕸️ CyberBackground3D.tsx<br/>Three.js WebGL + ScrollReveal"] --> APP
-    APP --> SEC["🖥️ Sections<br/>Hero, About, Skills, Projects,<br/>Certifications, Experience, Education"]
-    APP --> MODAL["📜 CertificateModal.tsx<br/>Verified Credential Lightbox"]
-    APP --> CONTACT["📲 Contact.tsx<br/>WhatsApp, Email & Telegram"]
-    PUB["📁 public/<br/>images/, certificates/, resume.pdf"] -.->|"Static Assets"| SEC
-    PUB -.-> MODAL
-    classDef ui fill:#2563eb,stroke:#93c5fd,color:#fff
-    classDef core fill:#7c3aed,stroke:#c4b5fd,color:#fff
-    classDef ext fill:#0f766e,stroke:#5eead4,color:#fff
-    class ENTRY,BG ui
-    class APP,DATA core
-    class SEC,MODAL,CONTACT,PUB ext
-```
+## Experience, Internships & Verified Credentials
 
 <details>
-<summary><b>📁 Project Structure</b></summary>
+<summary><b>Internships (2 Completed) & 9 Verified Certificates (`public/certificates/`)</b></summary>
 
 <br>
 
-```text
-portfolio/
-├── assets/
-│   └── banner.svg                 # Repository hero banner
-├── public/
-│   ├── certificates/              # 12 verified certificate & hackathon images
-│   ├── images/                    # Profile photos (naveen-profile.jpg, naveen-photo.jpg)
-│   └── resume.pdf                 # Downloadable CV
-├── src/
-│   ├── components/
-│   │   ├── About.tsx              # Bio narrative & stat counters
-│   │   ├── CertificateModal.tsx   # Lightbox modal for verified credentials
-│   │   ├── Certifications.tsx     # 9-item verified credentials grid
-│   │   ├── ClickEffect.tsx        # Optional cyber shockwave click ripple
-│   │   ├── Contact.tsx            # Copy pills + WhatsApp/Email/Telegram hub
-│   │   ├── CyberBackground3D.tsx  # Three.js wireframe icosahedron & plexus
-│   │   ├── EducationAchievements.tsx # B.E. Cybersecurity + Project Expo award
-│   │   ├── Experience.tsx         # Eduphoenix & NUX internships
-│   │   ├── Footer.tsx             # Footer navigation & links
-│   │   ├── Hero.tsx               # Rotating roles, social links & resume CTA
-│   │   ├── Navbar.tsx             # Frosted glass nav + hexagonal N SVG crest
-│   │   ├── Projects.tsx           # Category-filtered security project cards
-│   │   ├── ScrollReveal.tsx       # Staggered scroll intersection observer
-│   │   └── Skills.tsx             # Tabbed skill clusters & tool badges
-│   ├── data/
-│   │   └── portfolioData.ts       # Central data store for all site content
-│   ├── styles/
-│   │   ├── components.css         # Section & modal styling
-│   │   └── global.css             # Design tokens & base typography
-│   ├── App.tsx                    # Root layout & certificate modal state
-│   └── main.tsx                   # React 18 mount entrypoint
-├── index.html                     # SEO metadata, Google Fonts & shield favicon
-├── MASTER_PROMPT.txt              # Design & build specification notes
-├── package.json                   # React 18, Three.js, Lucide, Vite 5 scripts
-├── package-lock.json
-├── README.md                      # Project documentation
-├── tsconfig.json
-├── tsconfig.node.json
-└── vite.config.ts                 # Vite server config (port 6006, host: true)
-```
+- **Cybersecurity Intern** — *Eduphoenix Solutions Pvt. Ltd.* (Jan 2026 – Feb 2026, Remote): Threat modeling, Kali Linux exploit labs, and vulnerability scanning (`Credential ID: 622123111063`).
+- **Cyber Security & Linux Trainee** — *NUX Software Solutions, Coimbatore* (Feb 2025): Linux hardening, TCP/IP auditing, and network toolchains (`Credential ID: NSS 09/RLSA/2061`).
+- **GUVI | HCL Certifications (5):** *Building a Chatbot Using Python*, *Python Zero to Hero Bootcamp*, *SQL & NoSQL Databases with Python*, *Scikit-Learn for Machine Learning Part-1*, *Introduction to Machine Learning*, plus *AI Fundamentals* (all with verifiable `guvi.in` links in [`src/data/portfolioData.ts`](src/data/portfolioData.ts)).
+- **HACKNEXT'25 (SNS College of Technology):** National Level 30-Hour Hackathon Certificate of Appreciation (`HACKNEXT25-PAAVAI`).
 
 </details>
 
 ---
 
-<div align="center">
+## Run Locally (`vite.config.ts` binds port `6006`)
 
-© **Naveen R** · Cybersecurity Scholar & Ethical Hacker
+```bash
+git clone https://github.com/mxcro-exe/portfolio.git
+cd portfolio
+npm install
+npm run dev      # serves at http://localhost:6006 (host: true)
+npm run build    # tsc && vite build -> dist/
+```
 
-</div>
+<details>
+<summary><b>Repository Layout</b></summary>
+
+```text
+portfolio/
+├── assets/banner.svg              # 3D wireframe hero banner
+├── index.html & vite.config.ts    # Vite 5 entry & port 6006 host config
+├── package.json                   # React 18, TypeScript 5.2, Three.js 0.162, Lucide 0.344
+├── public/
+│   ├── certificates/              # Verified certificate images opened in CertificateModal
+│   ├── images/                    # Profile photography
+│   └── resume.pdf                 # Downloadable resume
+└── src/
+    ├── App.tsx & main.tsx         # Section composition & optional click shockwave toggle
+    ├── data/portfolioData.ts      # Central data store (bio, projects, 9 certs, skills, internships)
+    ├── components/                # CyberBackground3D, Navbar, Hero, About, Skills, Projects,
+    │                              # Certifications, CertificateModal, EducationAchievements,
+    │                              # Experience, Contact, Footer, ScrollReveal, ClickEffect
+    └── styles/                    # global.css (design tokens) & components.css
+```
+
+</details>
