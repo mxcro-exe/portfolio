@@ -38,7 +38,7 @@ export const aboutMe = {
   stats: [
     { label: "Academic CGPA", value: "7.83", sub: "Paavai Eng. College" },
     { label: "Certifications", value: "9 Verified", sub: "Official Credentials" },
-    { label: "Security Systems", value: "4 Repositories", sub: "Production GitHub Code" },
+    { label: "Security Systems", value: "9 Repositories", sub: "Production GitHub Code" },
     { label: "Recognition", value: "Runner-Up", sub: "College Project Expo" },
   ],
 };
@@ -203,10 +203,112 @@ export const experience = [
 
 export const projects = [
   {
+    id: "patchshield",
+    title: "PatchShield Enterprise",
+    subtitle: "Autonomous AI WAF & Virtual Patching Gateway",
+    category: "Security Research & AI",
+    featured: true,
+    github: "https://github.com/mxcro-exe/firewall",
+    description:
+      "An SMB-friendly, AI-assisted Web Application Firewall and virtual patching gateway that compresses zero-day mitigation lag from 45–60 days down to under 2 minutes with a 0.00% false-positive target.",
+    highlights: [
+      "Autonomous Prove-then-Patch sandbox bridging L7 DPI to Windows WFP & Linux eBPF/XDP kernel drops",
+      "20 attack-specific defense modules (SQLi, XSS, SSRF, ReDoS, Command Injection) with P99 < 0.84 ms",
+      "Tri-tier engine: linear-time DFA signatures, Isolation Forest ML & agentic rule synthesis",
+      "Dual-mode React 19 UI with Shopkeeper Simple Mode in English, Tamil & Hindi (33/33 pytest)",
+    ],
+    tech: ["Python 3.11+", "FastAPI", "React 19", "WFP", "eBPF / XDP", "Docker"],
+  },
+  {
+    id: "jarvis-ai",
+    title: "JARVIS AI Assistant",
+    subtitle: "Offline-First Desktop & Android AI Core",
+    category: "Security Research & AI",
+    featured: true,
+    github: "https://github.com/mxcro-exe/JARVIS-",
+    description:
+      "A 10-phase offline-first Windows desktop and Android AI assistant engineered to run voice inference on CPU while keeping GPU VRAM reserved for local Ollama Qwen3 reasoning and tool calling.",
+    highlights: [
+      "Hybrid Cloud + local Ollama brain (qwen2.5 / qwen3:4b / qwen3:8b) with multi-step planner & /undo log",
+      "CPU voice pipeline: openWakeWord (hey_jarvis), faster-whisper (EN/Tamil/Tanglish) & Piper/edge-tts",
+      "PySide6 floating Hologram Orb HUD with MediaPipe hand-gesture pointer control & 3-tier permissions",
+      "Wireless ADB Android automation featuring FLAG_SECURE banking screen guard & power kill switch",
+    ],
+    tech: ["Python 3.11", "Ollama", "PySide6", "Whisper", "MediaPipe", "ADB"],
+  },
+  {
+    id: "post-quantum",
+    title: "QUANT — Post-Quantum Suite",
+    subtitle: "NIST Post-Quantum Encrypted Chat, Groups, Mail & Vault",
+    category: "Cryptography Research",
+    featured: true,
+    github: "https://github.com/mxcro-exe/post-quantum-secure-communication",
+    description:
+      "End-to-end encrypted 1:1 chat, multi-party group channels, secure mail, and zero-knowledge file vault designed to defeat Harvest-Now-Decrypt-Later attacks using hybrid NIST PQC cryptography.",
+    highlights: [
+      "Hybrid X25519 + ML-KEM-1024 / ML-KEM-768 key exchange with HKDF combiner & Double Ratchet",
+      "Signed with ML-DSA-87, ML-DSA-65 & SLH-DSA; AES-256-GCM payload cipher with Sealed Sender",
+      "15-minute session TTL with mandatory re-handshake, WAF, phishing firewall & PyOTP 2FA",
+      "Client-side execution via @noble/post-quantum & IndexedDB; PyWebView desktop build (73/73 pytest)",
+    ],
+    tech: ["Python 3.11", "Flask", "Socket.IO", "liboqs", "ML-KEM-1024", "TLS 1.3"],
+  },
+  {
+    id: "mxcro-desk",
+    title: "MXCRO Desk",
+    subtitle: "Offline-First Cross-Platform Notes, Tasks & Glass Widgets",
+    category: "Security Tool",
+    featured: true,
+    github: "https://github.com/mxcro-exe/MXCRO-Desk",
+    description:
+      "An Apple-inspired productivity suite built from one shared Flutter + Riverpod 3.x codebase wired directly to Win32 C++ and Kotlin native channels — zero Electron bloat, zero cloud lock-in.",
+    highlights: [
+      "Zero-Load Module Off-Switch (Lite, Focus & Vibe-Coder Pro modes) releasing listeners & sockets",
+      "Layered Win32 desktop glass widgets with 16px edge-snapping, Drift SQLite WAL + FTS5 (EN/Tamil)",
+      "Peer-to-peer Wi-Fi sync over UDP 47473 + WebSocket LWW and Decoy Panic PIN biometric vault",
+      "Screen capture, lazy OCR/QR, AI Prompt Vault, local .env vault & 7 bespoke audio chimes",
+    ],
+    tech: ["Flutter", "Riverpod 3.x", "Win32 C++", "Kotlin", "Drift SQLite"],
+  },
+  {
+    id: "batterypulse",
+    title: "BatteryPulse v3.0",
+    subtitle: "Zero-Dependency Windows Battery Guard & Mic-Guard",
+    category: "Security Tool",
+    featured: true,
+    github: "https://github.com/mxcro-exe/BatteryPulse",
+    description:
+      "Native Windows 10/11 battery monitor built in pure PowerShell 5.1 + .NET WPF with zero external dependencies, multi-channel alert fan-out, predictive ETA, and crash-safe voice escalation.",
+    highlights: [
+      "WhatsApp, Discord, Telegram & custom webhook alerts with English + Tanglish reply ACK matching",
+      "Dual-Role CoreAudio Mic-Guard (eConsole + eCommunications) persists mute state before calling",
+      "Win32 fullscreen/gaming guard, live sparkline telemetry, ETA & 0–100 Battery Longevity Score",
+      "Atomic state persistence, Ctrl+K palette, quiet hours & CLI diagnostics (-Status/-Doctor/-Health)",
+    ],
+    tech: ["PowerShell 5.1", ".NET WPF", "CoreAudio", "Win32 API"],
+  },
+  {
+    id: "cleargram-studio",
+    title: "ClearGram Studio",
+    subtitle: "Local-First Privacy-Hardened Telegram Cleaner",
+    category: "Security Tool",
+    featured: true,
+    github: "https://github.com/mxcro-exe/telegram-cleaner-",
+    description:
+      "A privacy-hardened Telegram group, channel, and DM cleaner running 100% locally over Telethon MTProto with a FastAPI studio UI and installable PWA — zero external servers or telemetry.",
+    highlights: [
+      "Multi-step safe path: Scan → Review → Dry-Run → Soft Quarantine → HTML/JSON Export → YES DELETE",
+      "Permanent protection locks for bots, Saved Messages & official Telegram system chats (777000/42777)",
+      "QR code / OTP / 2FA login, Clutter Signal Meter (0–100), smart filters & --demo mode",
+      "OS keyring secret storage with randomized 0.6–1.1s pacing & automatic FloodWaitError handling",
+    ],
+    tech: ["Python", "Telethon", "FastAPI", "PWA", "MTProto"],
+  },
+  {
     id: "ai-cyber-twin",
     title: "Personal AI Cyber Digital Twin",
     subtitle: "Real-Time Local Endpoint Security Intelligence Platform",
-    category: "Security Intelligence & AI",
+    category: "Security Research & AI",
     featured: true,
     github: "https://github.com/mxcro-exe/PERSONAL-AI-CYBER-DIGITAL-TWIN",
     description:
@@ -223,7 +325,7 @@ export const projects = [
     id: "password-vault",
     title: "SecurePass Pro",
     subtitle: "Client-Side Zero-Knowledge Cryptographic Vault",
-    category: "Security Platform",
+    category: "Security Tool",
     featured: true,
     github: "https://github.com/mxcro-exe/password-vault",
     description:
@@ -240,7 +342,7 @@ export const projects = [
     id: "sentinel-vault",
     title: "SentinelVault",
     subtitle: "Local-First File Integrity & Payload Screener",
-    category: "Security Platform",
+    category: "Security Tool",
     featured: true,
     github: "https://github.com/mxcro-exe/file-secure-check",
     description:
@@ -252,22 +354,6 @@ export const projects = [
       "Centralized threat posture monitor with instant risk telemetry",
     ],
     tech: ["HTML5", "JavaScript", "SHA-256", "IndexedDB", "Web Crypto API"],
-  },
-  {
-    id: "post-quantum",
-    title: "Post-Quantum Secure Communication",
-    subtitle: "Quantum-Resistant Cryptographic Protocol",
-    category: "Cryptography Research",
-    featured: false,
-    github: "https://github.com/mxcro-exe/post-quantum-secure-communication",
-    description:
-      "Next-generation cryptographic research investigating quantum-resistant key encapsulation and lattice-based encryption algorithms resilient against future quantum cryptanalysis.",
-    highlights: [
-      "Lattice-based encryption modeling immune to Shor's algorithm quantum factoring",
-      "Forward-secure cryptographic handshake architecture",
-      "Resilient communication primitives for post-RSA computing standards",
-    ],
-    tech: ["HTML", "JavaScript", "Quantum Cryptography"],
   },
 ];
 
